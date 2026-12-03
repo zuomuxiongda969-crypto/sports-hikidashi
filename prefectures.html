@@ -153,7 +153,34 @@ footer .wrap{padding-block:20px 40px}
 
 <footer><div class="wrap">
   2026年11月時点の知識をもとにSoraが選定。名称・開業年・運営会社は変わることがあるため、気になったものは名前のリンク(Google検索)で最新情報を確認してください。採用情報は各社の公式サイトで確認する前提です。★はこの端末のブラウザにだけ保存されます。
+
+  <a href="index.html#privacy" style="color:inherit">アクセス解析について</a>
 </div></footer>
+<!--ga:start-->
+<script>
+(function(){
+  var GA_ID="G-G0ENJWNRRR",KEY="ga-choice";
+  // 「アクセス解析について」の「記録しない」ボタン
+  document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-ga-off]");if(!b)return;try{localStorage.setItem(KEY,"off")}catch(e){}window["ga-disable-"+GA_ID]=true;b.textContent="このブラウザでは記録しない設定にしました";b.disabled=true;});
+  var ch=null;try{ch=localStorage.getItem(KEY)}catch(e){}
+  if(ch==="off"){window["ga-disable-"+GA_ID]=true;return;}
+  var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(s);
+  window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;
+  gtag("js",new Date());gtag("config",GA_ID,{send_page_view:false});
+  // 記事や県はページ内の切り替え(#)なので、仮のURLにして1ページずつ記録する: /a/記事id, /pref/県コード
+  var dir=location.pathname.replace(/[^\/]*$/,""),file=location.pathname.split("/").pop()||"index.html",last="";
+  function send(){
+    var h=location.hash.replace("#",""),p;
+    if(file==="prefectures.html"){var m=h.match(/^pref-(\d\d)$/);p=dir+"pref/"+(m?m[1]:"");}
+    else{p=dir+((h&&h!=="top")?"a/"+h:"");}
+    if(p===last)return;last=p;
+    gtag("event","page_view",{page_location:location.origin+p,page_path:p,page_title:document.title});
+  }
+  send();addEventListener("hashchange",send);
+})();
+</script>
+<!--ga:end-->
+
 
 <script>
 const R = {

@@ -379,9 +379,57 @@ footer .wrap{padding-block:18px 36px}
   </ol></div>
 </article>
 
+<article id="privacy" hidden>
+  <a class="back" href="#top">← 記事一覧</a>
+  <p class="eyebrow">このサイトについて</p>
+  <h2>アクセス解析（Googleアナリティクス）について</h2>
+  <p>このサイトでは、どの記事や都道府県のページがよく読まれているか、どこから来てもらえたかを知り、内容をよくするために、Google LLCの「Googleアナリティクス」を使っています。</p>
+  <h3>集める情報</h3>
+  <ul>
+    <li>見たページ、見た日時、どのサイトやSNSから来たか、使っている端末やブラウザの種類、おおよその地域など</li>
+    <li>名前・メールアドレスなど、あなたを特定する情報は集めません</li>
+  </ul>
+  <p>Googleアナリティクスは、Cookie（ブラウザに保存される小さなデータ）を使って情報を集めます。集めた情報はGoogleのプライバシーポリシーにもとづいて管理されます。</p>
+  <h3>記録しないようにする方法</h3>
+  <ul>
+    <li>下のボタンを押すと、このブラウザではこのサイトの記録を止めます（選んだ内容はこのブラウザに保存します）<br><button type="button" data-ga-off style="font:inherit;font-size:14px;margin-top:6px;padding:4px 12px;border:1px solid var(--rule);background:var(--paper);border-radius:6px;cursor:pointer">このブラウザでは記録しない</button></li>
+    <li>Googleが用意している<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">オプトアウト アドオン</a>を使うと、すべてのサイトで記録を止められます</li>
+  </ul>
+  <h3>くわしく</h3>
+  <ul>
+    <li><a href="https://marketingplatform.google.com/about/analytics/terms/jp/" target="_blank" rel="noopener">Googleアナリティクス利用規約</a></li>
+    <li><a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleのサービスを使うサイトやアプリから収集した情報のGoogleによる使用</a></li>
+  </ul>
+</article>
+
 </div></main>
 
-<footer><div class="wrap">ゆうちゃんの部屋　調査：Claude（Sora）／文と体験：本人</div></footer>
+<footer><div class="wrap">ゆうちゃんの部屋　調査：Claude（Sora）／文と体験：本人　<a href="#privacy" style="color:inherit">アクセス解析について</a></div></footer>
+<!--ga:start-->
+<script>
+(function(){
+  var GA_ID="G-G0ENJWNRRR",KEY="ga-choice";
+  // 「アクセス解析について」の「記録しない」ボタン
+  document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-ga-off]");if(!b)return;try{localStorage.setItem(KEY,"off")}catch(e){}window["ga-disable-"+GA_ID]=true;b.textContent="このブラウザでは記録しない設定にしました";b.disabled=true;});
+  var ch=null;try{ch=localStorage.getItem(KEY)}catch(e){}
+  if(ch==="off"){window["ga-disable-"+GA_ID]=true;return;}
+  var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(s);
+  window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;
+  gtag("js",new Date());gtag("config",GA_ID,{send_page_view:false});
+  // 記事や県はページ内の切り替え(#)なので、仮のURLにして1ページずつ記録する: /a/記事id, /pref/県コード
+  var dir=location.pathname.replace(/[^\/]*$/,""),file=location.pathname.split("/").pop()||"index.html",last="";
+  function send(){
+    var h=location.hash.replace("#",""),p;
+    if(file==="prefectures.html"){var m=h.match(/^pref-(\d\d)$/);p=dir+"pref/"+(m?m[1]:"");}
+    else{p=dir+((h&&h!=="top")?"a/"+h:"");}
+    if(p===last)return;last=p;
+    gtag("event","page_view",{page_location:location.origin+p,page_path:p,page_title:document.title});
+  }
+  send();addEventListener("hashchange",send);
+})();
+</script>
+<!--ga:end-->
+
 
 <script>
 function route(){
