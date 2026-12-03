@@ -75,6 +75,18 @@ sup a{font-family:var(--f-mono);font-size:11px;text-decoration:none}
 .prefbox:hover b{color:var(--navy)}
 .talk{border:1px dashed var(--navy);border-radius:4px;padding:10px 14px;margin:10px 0 18px;font-size:15px}
 .talk .lbl{font-size:12px;letter-spacing:.1em;color:var(--navy);font-weight:700;display:block;margin-bottom:2px}
+.bars{margin:6px 0 18px;font-size:14px}
+.bars .row{display:grid;grid-template-columns:9.5em 1fr;gap:4px 10px;align-items:center;margin-bottom:8px}
+.bars .lab{color:var(--muted);line-height:1.4}
+.bars .bar{flex:none;height:22px;background:var(--feather);border-radius:2px;min-width:3px;position:relative}
+.bars .bar.b2{background:var(--navy)}
+.bars .val{font-family:var(--f-mono);font-size:13px;white-space:nowrap}
+.bars .track{display:flex;align-items:center;gap:8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:8px 0 18px}
+.kpis div{border:1px solid var(--rule);background:var(--paper);border-radius:4px;padding:10px 14px}
+.kpis b{display:block;font-family:var(--f-mono);font-size:24px;line-height:1.3}
+.kpis span{font-size:12px;color:var(--muted)}
+.kpis em{display:block;font-style:normal;font-size:12px;color:var(--feather)}
 .toc{font-size:14px;margin:0 0 18px;padding-left:1.4em;color:var(--muted)}
 footer{border-top:1px solid var(--rule);color:var(--muted);font-size:13px}
 footer .wrap{padding-block:18px 36px}
@@ -96,6 +108,12 @@ footer .wrap{padding-block:18px 36px}
   <a class="prefbox" href="prefectures.html#list"><b>都道府県の引き出し →</b><span>47都道府県の面白いスポーツ施設・会社の一覧。宮城はバドミントンから食・旅・地元の企業まで詳しく。</span></a>
   <p class="eyebrow">記事</p>
   <div class="list">
+    <a class="card" href="#sns-numbers">
+      <span class="no">No.04</span>
+      <h3>SNSを半年やった数字を、ぜんぶ見せます：Instagram×YouTube</h3>
+      <p class="sum">2つのアカウントの数字を3つの時期に分けて比べた。伸びた理由、落ちた理由、これから始める人に伝えたいこと。</p>
+      <div class="meta"><span>2026年12月3日 集計</span><span>SNS</span></div>
+    </a>
     <a class="card" href="#about-me">
       <span class="no">No.00</span>
       <h3>はじめまして：このノートを書いている人</h3>
@@ -291,6 +309,75 @@ footer .wrap{padding-block:18px 36px}
   <p>ゴーセンの公式サイトは今回の調査で開けなかったため、会社概要は他の資料から確認した。応募を考えるときは、各社の公式採用ページで最新の募集を確認する。</p></div>
 </article>
 
+<article id="sns-numbers" hidden>
+  <a class="back" href="#top">← 記事一覧</a>
+  <p class="eyebrow">No.04　SNS</p>
+  <h2>SNSを半年やった数字を、ぜんぶ見せます：Instagram×YouTube</h2>
+  <div class="meta"><span>2026年12月3日 集計</span></div>
+
+  <p class="lede">バドミントンの解説動画を、InstagramとYouTubeショートに出しています。2026年5月から半年分の数字を、良かったところも落ちたところも含めて並べます。これからSNSを始める人の参考になればうれしいです。</p>
+
+<!--sns:auto-start-->
+  <div class="kpis">
+    <div><b>2,386</b><span>Instagram フォロワー</span></div>
+    <div><b>297</b><span>YouTube 登録者</span><em>+0（先週から）</em></div>
+    <div><b>35</b><span>Instagram 投稿数</span></div>
+    <div><b>約80万</b><span>YouTube 合計再生</span></div>
+  </div>
+  <p class="meta">2026年12月3日時点。この欄の数字は毎週月曜の朝に自動で更新しています。</p>
+<!--sns:auto-end-->
+
+  <h3>3つの時期に分けてみた</h3>
+  <p>半年をふり返ると、やっていることが3回変わっていました。</p>
+  <div class="facts"><table>
+    <tr><th>時期</th><th>内容</th><th>Instagram<br>本数</th><th>いいね<br>（真ん中の値）</th><th>いいね<br>（一番多い投稿）</th></tr>
+    <tr><td>① 5月〜7月</td><td>トップ選手のプレーを題材にした解説リール</td><td class="num">25</td><td class="num">1,209</td><td class="num">21,963</td></tr>
+    <tr><td>② 9月〜10月</td><td>自分の言葉で書く解説（画像投稿）</td><td class="num">4</td><td class="num">41</td><td class="num">85</td></tr>
+    <tr><td>③ 11月〜</td><td>自作のコート図アニメで戦術を解説するリール</td><td class="num">6</td><td class="num">58</td><td class="num">252</td></tr>
+  </table></div>
+  <p>「真ん中の値」は、いいねの数を少ない順に並べて真ん中に来る投稿の数字です。平均だと、1本の大当たり（21,963いいね）に引っぱられて実感とずれるので、こちらを使いました。</p>
+
+  <h4>Instagram：いいねの真ん中の値</h4>
+  <div class="bars">
+    <div class="row"><span class="lab">① 5月〜7月</span><span class="track"><span class="bar" style="width:75%"></span><span class="val">1,209</span></span></div>
+    <div class="row"><span class="lab">② 9月〜10月</span><span class="track"><span class="bar" style="width:2.6%"></span><span class="val">41</span></span></div>
+    <div class="row"><span class="lab">③ 11月〜</span><span class="track"><span class="bar" style="width:3.6%"></span><span class="val">58</span></span></div>
+  </div>
+  <h4>YouTubeショート：再生回数の真ん中の値</h4>
+  <div class="bars">
+    <div class="row"><span class="lab">① 5月〜7月（25本）</span><span class="track"><span class="bar b2" style="width:65%"></span><span class="val">約17,000回</span></span></div>
+    <div class="row"><span class="lab">③ 11月〜（4本）</span><span class="track"><span class="bar b2" style="width:3.8%"></span><span class="val">約1,000回</span></span></div>
+  </div>
+
+  <h3>数字からわかったこと</h3>
+  <h4>1. 最初に伸びたのは「題材の力」が大きかった</h4>
+  <p>①の時期は、トップ選手の目を引くプレーを題材にしていました。YouTubeでは17万回、14万回と再生された動画もあります。ただ、見られていたのは「自分」より「選手のプレー」だった、というのが正直なところです。</p>
+
+  <h4>2. 自分のオリジナルに変えると、数字はいったん20分の1くらいになった</h4>
+  <p>②③では、自分の言葉と自作のアニメで解説する形に変えました。いいねの真ん中の値は1,209から41〜58へ、YouTubeの再生も約17,000回から約1,000回へ下がりました。7月から9月まで投稿があいたことも影響していると思います。</p>
+
+  <h4>3. でも、オリジナルでも当たりは出始めている</h4>
+  <p>③の6本のうち、「ダブルスのスマッシュは真ん中が基本」の回は252いいねで、ほかの回の4〜7倍でした。「どこを狙うか」がひとことで言えるテーマは、見た人が自分の試合ですぐ試せるので反応がよいのかもしれません。</p>
+
+  <h4>4. 同じ動画でも、YouTubeは「最初の数字」が安定している</h4>
+  <p>③の時期は、同じ動画をInstagramとYouTubeの両方に出しています。Instagramのいいねは34〜252とばらつきましたが、YouTubeショートは4本とも約900〜1,150回で、そろっていました。新しく始めた形を試すとき、YouTubeの数字は比べやすい物差しになります。</p>
+
+  <h3>これからSNSを始める人へ</h3>
+  <ul>
+    <li><b>数字は「真ん中の値」で見る。</b>1本の大当たりで平均は大きく変わります。調子を見るなら真ん中の値のほうが正直です。</li>
+    <li><b>何が見られているのかを分けて考える。</b>題材の力なのか、自分の解説なのか。伸びた理由を分けておくと、次に何を続ければいいかがわかります。</li>
+    <li><b>落ちても、比べる物差しを持っておく。</b>同じ動画を2つの場所に出すと、「動画が悪いのか、その場所で伸びなかったのか」を分けて考えられます。</li>
+    <li><b>間があくと、また一からになる。</b>2か月あいたあとは、数字がほぼ最初の頃に戻りました。少なくてもいいので、続けるほうが楽です。</li>
+  </ul>
+
+  <div class="talk"><span class="lbl">話のネタ</span>「SNSは平均じゃなくて真ん中の値で見たほうがいいよ。1本バズると平均はすぐ跳ね上がるから。」</div>
+
+  <h3>数字の集め方</h3>
+  <div class="sources"><ol>
+    <li>Instagram：アカウントのフォロワー数と、各投稿のいいね・コメント数（2026年12月3日時点、公式APIで取得）。再生数・リーチは今回は取れなかったので使っていません。</li>
+    <li>YouTube：チャンネルのショート一覧に表示される再生回数（2026年12月3日時点）。「2.3万回」のように丸めた表示のものは、その数字で計算しています。</li>
+  </ol></div>
+</article>
 
 </div></main>
 
